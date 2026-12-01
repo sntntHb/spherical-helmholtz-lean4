@@ -5,8 +5,16 @@ type: software
 authors:
   - alias: "sntntHb"
 version: "1.0.0"
+doi: 10.5281/zenodo.24726687
 date-released: "2026-12-02"
 repository-code: "https://github.com/sntntHb/spherical-helmholtz-lean4"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24726687
+    description: "Version 1.0.0 Zenodo DOI"
+  - type: doi
+    value: 10.5281/zenodo.24726686
+    description: "Concept Zenodo DOI (all versions)"
 license: "MIT"
 keywords:
   - "spherical model"

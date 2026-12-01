@@ -1,6 +1,14 @@
 # Exact Canonical Partition Function and Helmholtz vs. Casimir Forces in the $`d \ge 2`$ Spherical Model (`ORB-PHYS-56`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24726687.svg)](https://doi.org/10.5281/zenodo.24726687)
+[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.24726686-blue)](https://doi.org/10.5281/zenodo.24726686)
+[![Unsolved Science PR](https://img.shields.io/badge/Unsolved%20Science-PR%20%233581%20(CI%203%2F3%20PASS)-brightgreen)](https://github.com/Okidoki9903/unsolved-science/pull/3581)
+
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** and standalone mathematical paper resolving **ORB-PHYS-56** inside OpenProblemBench (`ARXC-30110`, [`arXiv:2610.11118v1`](https://arxiv.org/abs/2610.11118v1)) beyond one dimension and beyond the free Gaussian fixed point, delivering the complete exact fixed-magnetization (canonical) theory of the $`d \ge 2`$ **short-range Berlin–Kac spherical model** across finite hypercubic tori and 3D film geometries (`PBC`, `ABC`, `DBC`, `NN`).
+
+- **Version DOI (v1.0.0):** [`10.5281/zenodo.24726687`](https://doi.org/10.5281/zenodo.24726687)
+- **Concept DOI (All versions):** [`10.5281/zenodo.24726686`](https://doi.org/10.5281/zenodo.24726686)
+- **Unsolved Science PR:** [Okidoki9903/unsolved-science#3581](https://github.com/Okidoki9903/unsolved-science/pull/3581) (CI 3/3 PASS)
 
 ---
 
