@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, paper, or verification suite, please cite using these metadata."
+title: "Exact Fixed-Magnetization Partition Function and Helmholtz vs. Casimir Forces in the d >= 2 Short-Range Berlin-Kac Spherical Model: Formal Proof in Lean 4"
+type: software
+authors:
+  - alias: "sntntHb"
+version: "1.0.0"
+date-released: "2026-12-02"
+repository-code: "https://github.com/sntntHb/spherical-helmholtz-lean4"
+license: "MIT"
+keywords:
+  - "spherical model"
+  - "canonical ensemble"
+  - "Helmholtz force"
+  - "Casimir force"
+  - "finite-size scaling"
+  - "Lean 4"

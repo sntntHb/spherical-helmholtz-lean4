@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exact Fixed-Magnetization Partition Function and Helmholtz vs.\ Casimir Forces in the $d \ge 2$ Short-Range Berlin--Kac Spherical Model}
+\author{sntntHb}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We solve completely the fixed-magnetization (canonical) ensemble and the associated Helmholtz fluctuation-induced force for the short-range nearest-neighbor Berlin--Kac spherical model on finite $d$-dimensional hypercubic lattices ($d \ge 2$) and in three-dimensional slab geometry $\infty^2 \times L$ under periodic (PBC), antiperiodic (ABC), Dirichlet (DBC), and Neumann--Neumann (NN) boundary conditions, resolving OpenProblemBench \texttt{ORB-PHYS-56} / \texttt{ARXC-30110} beyond one dimension and beyond the free Gaussian fixed point. First, orthogonal separation of the uniform mode $\mathbf{e}_0 = N^{-1/2}(1,\dots,1)^T$ reduces the combined spherical constraint $\sum_i s_i^2 = N$ and magnetization constraint $\sum_i s_i = M$ ($|M| < N$) to an $(N-1)$-dimensional sphere $\mathbb{S}^{N-2}(\sqrt{N(1-m^2)})$ with $m = M/N$, yielding a universal Schur-complement Bromwich contour formula across all couplings $K \in \mathbb{R}$ and all four boundary conditions (with exact closed-form resolvent $G_0(z)$ and an exact effective coupling $K_{\mathrm{eff}} = K(1-m^2)$ rescaling for PBC and NN). Second, we derive both the fixed-$m$ and fixed-$M$ Helmholtz forces, establish the exact identity $F_{\mathrm{H}}^{(M)} - F_{\mathrm{H}}^{(m)} = m(h_{\mathrm{CE}} - h_{\mathrm{bulk}})$, determine the exact three non-scaling $\frac{\ln N}{N}$ corrections ($+\frac{1}{2}$ paramagnetic, $+\frac{2}{d}$ critical for $2<d<4$, and $-(\frac{g_{\min}}{2}-1)$ coexistence) on finite PBC tori, and prove that in the $3$D PBC film at $K = K_c$ the fixed-$M$ scaling force reverses sign from attractive to repulsive at $x_m^* = 1.6753624296\dots$ while the fixed-$m$ force remains strictly attractive. Third, via the exact Legendre relation and excess free-energy inequality $f_{\mathrm{ex}}^{\mathrm{CE}} \ge f_{\mathrm{ex}}^{\mathrm{GCE}}$, we classify completely when canonical Helmholtz and grand-canonical Casimir forces coincide versus diverge. All algebraic, combinatorial, Legendre, and scaling identities are verified in pure Lean~4 (\texttt{v4.36.0} core, $1160$ lines, $272$ declarations) alongside independent Python checks (\texttt{verify\_all.py}).
+\end{abstract}
+
+\section{Exact Canonical Partition Function via Zero-Mode Separation}
+
+Consider real continuous spins $s \in \mathbb{R}^N$ on a $d$-dimensional hypercubic lattice $\Lambda = N_1 \times \dots \times N_{d-1} \times L$ ($N = N_\parallel L$) with nearest-neighbor coupling $K = \beta J \in \mathbb{R}$ and adjacency matrix $A = A^T$. Fixing $\sum_{i=1}^N s_i^2 = N$ and $\sum_{i=1}^N s_i = M$ ($m = M/N$, $|M| \le N$ by Cauchy--Schwarz, \texttt{cauchy\_schwarz\_bound}, \texttt{saturation\_all\_equal}) and decomposing $s = \tilde{s}_0 \mathbf{e}_0 + \tilde{\mathbf{s}}_\perp$ with $\mathbf{e}_0 = N^{-1/2}\mathbf{1}$ (\texttt{zero\_mode\_dev\_sum}, \texttt{cleared\_spherical\_radius\_reduction}) sets $\tilde{s}_0 = \sqrt{N}m$ and $\|\tilde{\mathbf{s}}_\perp\|^2 = R_m^2 := N(1-m^2)$, giving
+\[
+\frac{K}{2} s^T A s = c_0 + \mathbf{b}^T \tilde{\mathbf{s}}_\perp + \frac{K}{2}\tilde{\mathbf{s}}_\perp^T A_\perp \tilde{\mathbf{s}}_\perp, \quad
+c_0 = \frac{K M^2}{2N}(\mathbf{e}_0^T A \mathbf{e}_0), \quad \mathbf{b} = \frac{KM}{\sqrt{N}} P_\perp A \mathbf{e}_0,
+\]
+(\texttt{quadratic\_form\_decomposition}). For constant-degree BCs (PBC, NN), $\mathbf{b} = \mathbf{0}$ identically and $Z_{\mathrm{CE}}^{\mathrm{PBC/NN}}(N,M,K) = (1-m^2)^{\frac{N-3}{2}} e^{K d N m^2} Z_{\mathrm{CE}}^{\mathrm{PBC/NN}}(N,0,K(1-m^2))$ (\texttt{orthogonal\_coupling\_rescale}). Across all boundary conditions (PBC, ABC, DBC, NN), applying Bromwich inversion and the Schur complement of $M_z = zI_N - \frac{K}{2}A$ (\texttt{schur\_complement\_exponent}) yields the universal exact representation valid for all $N \ge 2$, $|M| < N$, $K \in \mathbb{R}$:
+\[
+Z_{\mathrm{CE}}(N,M,K) = \frac{\pi^{\frac{N-1}{2}}}{\sqrt{N}} \cdot \frac{1}{2\pi i}\int_{z_0 - i\infty}^{z_0 + i\infty} dz\, \frac{\exp\!\left(z N - \frac{M^2}{N G_0(z)}\right)}{\sqrt{G_0(z)\det(zI_N - \frac{K}{2}A)}},
+\]
+with $G_0(z) = \mathbf{e}_0^T(z I_N - \frac{K}{2}A)^{-1}\mathbf{e}_0$ given explicitly by $(z-Kd)^{-1}$ (PBC/NN), $(z-Kd)^{-1}[1 - \frac{2\tanh(\mu L/2)}{L\sinh\mu}]$ (ABC), and $(z-Kd)^{-1}[1 - \frac{\sinh(\mu L/2)}{L\sinh(\mu/2)\cosh(\mu(L+1)/2)}]$ (DBC), where $\cosh\mu = (z - K(d-1))/K$. The saturated limit $|M| \to N^-$ recovers $\frac{1}{2}\mathbf{1}^T A \mathbf{1}$ ($dN$, $dN-N_\parallel$, $dN-2N_\parallel$ for PBC/NN, DBC, ABC), while $N=2,3,4$ admit closed forms including $Z_{\mathrm{CE}}^{\mathrm{PBC}}(4,M,K) = \frac{\pi^{3/2}}{2\sqrt{2K}}e^{\frac{K}{2}M^2}\operatorname{erf}(\sqrt{2K(4-M^2/4)})$ ($K > 0$).
+
+\section{Non-Scaling $\frac{\ln N}{N}$ Corrections and Fixed-$M$ vs.\ Fixed-$m$ Forces}
+
+On finite $d$-dimensional PBC tori ($d > 2$) with $K_{\mathrm{eff}} = K(1-m^2)$ and bulk critical point $K_c(d) = W_d(0)$, the canonical free energy per spin $\tilde{f}_{\mathrm{CE}}(N,m,K) = \tilde{f}_{\mathrm{CE}}^{\mathrm{sp}} + c_{\mathrm{CE}}\frac{\ln N}{N} + O(N^{-1})$ exhibits three non-scaling logarithmic regimes:
+\begin{enumerate}
+\item $K_{\mathrm{eff}} < K_c$: $c_{\mathrm{CE}} = +\frac{1}{2}$ (versus $0$ in GCE);
+\item $K_{\mathrm{eff}} = K_c$ ($2 < d < 4$): $c_{\mathrm{CE}} = +\frac{2}{d}$ (specifically $+\frac{2}{3}$ in $d=3$, versus $\frac{4-d}{2d} = \frac{1}{6}$ in GCE);
+\item $K_{\mathrm{eff}} > K_c$: $c_{\mathrm{CE}} = -\left(\frac{g_{\min}}{2} - 1\right)$ where $g_{\min}$ is the multiplicity of the lowest nonzero mode ($2d$ on $L^d$), absorbed from the $\mathbb{S}^{g_{\min}-1}$ Goldstone manifold.
+\end{enumerate}
+
+In the 3D film limit $\infty^2 \times L$, defining $f_{\mathrm{ex}}^{\mathrm{CE}}(L,K,m) = L[f_{\mathrm{CE}}(L,K,m) - f_{\mathrm{bulk}}(K,m)]$, differentiating at fixed $m$ versus fixed $M = N_\parallel L m$ (\texttt{discrete\_helmholtz\_M\_vs\_m\_diff}, \texttt{smooth\_helmholtz\_M\_vs\_m\_diff}) gives identically
+\[
+F_{\mathrm{H}}^{(M)}(L,K,m) - F_{\mathrm{H}}^{(m)}(L,K,m) = \frac{m}{L}\left(\frac{\partial f_{\mathrm{ex}}^{\mathrm{CE}}}{\partial m}\right)_{K,L} = m\,[h_{\mathrm{CE}}(L,K,m) - h_{\mathrm{bulk}}(K,m)].
+\]
+With $x_t = 4\pi(K_c - K)L$, $x_m = \sqrt{4\pi K_c}\,m L^{1/2}$, $x_{\mathrm{eff}} = x_t + x_m^2$, and $2\ln(2\sinh(\sqrt{y}/2)) = x_{\mathrm{eff}}$, the exact 3D PBC scaling function $\mathcal{X}_{\mathrm{H}}^{\mathrm{PBC}}(x_{\mathrm{eff}})$ (yielding $-\frac{2\zeta(3)}{5\pi}$ at $x_{\mathrm{eff}}=0$) gives strictly attractive $\Theta_{\mathrm{H}}^{(m,\mathrm{PBC})} < 0$, whereas $\Theta_{\mathrm{H}}^{(M,\mathrm{PBC})}(0, x_m) = \Theta_{\mathrm{H}}^{(m,\mathrm{PBC})} + \frac{x_m^2}{4\pi}(y - y_{\mathrm{bulk}})$ reverses sign to repulsive at $x_m^* = 1.6753624296\dots$ (\texttt{scaling\_3d\_pbc\_force\_diff}, \texttt{scaling\_3d\_pbc\_fixedm\_attractive}, \texttt{scaling\_3d\_pbc\_fixedM\_repulsive}). For ABC at $m=0$, $\mathcal{X}^{\mathrm{ABC}}(0) = \frac{1}{3}\operatorname{Cl}_2(\frac{\pi}{3}) - \frac{\zeta(3)}{6\pi}$; for $m \ne 0$, ABC and DBC incur an $O(m^2/L^2)$ / $O(m^2/L)$ elastic-twist repulsion.
+
+\section{Legendre Relation and Comparison with the Casimir Force}
+
+Bilateral Laplace transformation $Z_{\mathrm{GCE}}(N,K,h) = \int_{-N}^N dM\, e^{hM} Z_{\mathrm{CE}}(N,M,K)$ reduces in both bulk and 3D film limits to the exact Legendre transform $f_{\mathrm{CE}}(L,K,m) = \sup_h[g_{\mathrm{GCE}}(L,K,h) + m h]$ at $h_L = 2m/G_0(z_s)$, proving $f_{\mathrm{ex}}^{\mathrm{CE}}(L,K,m) \ge f_{\mathrm{ex}}^{\mathrm{GCE}}(L,K,h_{\mathrm{bulk}}(K,m))$ strictly whenever $h_L \ne h_{\mathrm{bulk}}$ (\texttt{canonical\_ge\_grand\_canonical\_excess}, \texttt{canonical\_strict\_separation}). At $m=0$ ($h=0$) in the film limit, all three forces coincide identically; for $K > K_c, |m| < m_{\mathrm{coex}}$ under PBC/NN they agree to all power-law orders ($\sim -\zeta(3)/(\pi L^3)$); at $K = K_c$ with $m \ne 0$ (PBC), all three differ at $O(L^{-3})$ with $F_{\mathrm{Cas}} < F_{\mathrm{H}}^{(m)} < 0 < F_{\mathrm{H}}^{(M)}$ for $x_m > x_m^*$. All claims are formalized in \texttt{SphericalHelmholtz.lean} ($272$ audited declarations) and verified numerically by \texttt{verify\_all.py}.
+
+\begin{thebibliography}{9}
+\bibitem{DR2022} D. Dantchev and J. Rudnick, \emph{Exact expressions for the partition function of the one-dimensional Ising model in the fixed-$M$ ensemble}, Phys.\ Rev.\ E \textbf{106}, L042103 (2022), \texttt{arXiv:2207.01134}.
+\bibitem{DTR2023} D. M. Dantchev, N. S. Tonchev, and J. Rudnick, \emph{Casimir versus Helmholtz forces: Exact results}, Ann.\ Phys.\ \textbf{459}, 169533 (2023), \texttt{arXiv:2308.09796}.
+\bibitem{DR2026} D. M. Dantchev and J. Rudnick, \emph{Helmholtz versus Casimir forces in the Gaussian model: Exact results}, Ann.\ Phys.\ \textbf{494}, 170623 (2026), \texttt{arXiv:2603.16030}.
+\bibitem{DD2023} D. Dantchev and S. Dietrich, \emph{Critical Casimir effect: Exact results}, Phys.\ Rep.\ \textbf{1005}, 1--130 (2023).
+\end{thebibliography}
+
+\end{document}

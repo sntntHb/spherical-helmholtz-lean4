@@ -1,0 +1,40 @@
+{
+  "title": "Exact Fixed-Magnetization Partition Function and Helmholtz vs. Casimir Forces in the d >= 2 Short-Range Berlin-Kac Spherical Model: Formal Proof in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Complete resolution of OpenProblemBench ORB-PHYS-56 (ARXC-30110, arXiv:2610.11118v1) beyond one dimension and beyond the free Gaussian fixed point, solving the d >= 2 short-range Berlin-Kac spherical model in the fixed-magnetization (canonical) ensemble across finite hypercubic tori and 3D film geometries (PBC, ABC, DBC, NN). Delivers: (1) exact orthogonal zero-mode separation reducing (sum s_i = M, sum s_i^2 = N) to an (N-1)-sphere of radius sqrt(N(1-m^2)), exact effective coupling rescaling K_eff = K(1-m^2) for PBC/NN, and universal Schur-complement Bromwich contour representation with closed-form resolvent G0(z), K=0, |M|->N^-, and N=2,3,4 benchmarks; (2) both fixed-m and fixed-M Helmholtz forces, F_H^(M) - F_H^(m) = m(h_CE - h_bulk), exact 3D scaling functions (including PBC amplitude -2*zeta(3)/(5*pi), ABC amplitude Cl_2(pi/3)/3 - zeta(3)/(6*pi), and exact sign-reversal threshold x_m* = 1.6753624296), and all three finite-N non-scaling (ln N)/N regimes (+1/2 paramagnetic, +2/d critical, -(g_min/2 - 1) coexistence); and (3) exact Legendre relation and excess free-energy inequality f_ex^CE >= f_ex^GCE separating Casimir and Helmholtz coincidence vs divergence. Formalized in pure Lean 4.36.0 core (SphericalHelmholtz.lean, 1,160 lines, 272 declarations, standard axioms only) and verified via pure-stdlib Python suite (verify_all.py, 5/5 suites pass).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "spherical model",
+    "Berlin-Kac model",
+    "canonical ensemble",
+    "Helmholtz force",
+    "Casimir force",
+    "fixed magnetization",
+    "finite-size scaling",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2603.16030",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2207.01134",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.11118v1",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
