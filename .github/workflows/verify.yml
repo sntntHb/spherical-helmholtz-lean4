@@ -83,7 +83,7 @@ jobs:
               sys.exit(1)
 
           nonce = secrets.token_hex(16)
-          audit = f"""
+          audit = '''
           import Lean
           import ProofMod
           open Lean Elab Command in
@@ -101,11 +101,11 @@ jobs:
                 unless allowed.contains a do
                   bad := bad.push s!"{c} uses {a}"
             if bad.isEmpty then
-              IO.println s!"UNSOLVED_AXIOMS_OK {nonce} decls={n}"
+              IO.println s!"UNSOLVED_AXIOMS_OK __NONCE__ decls={n}"
             else
               for b in bad do
-                IO.println s!"UNSOLVED_BAD_AXIOM {nonce} {b}"
-          """
+                IO.println s!"UNSOLVED_BAD_AXIOM __NONCE__ {b}"
+          '''.replace("__NONCE__", nonce)
           with tempfile.TemporaryDirectory() as td:
               td_p = pathlib.Path(td)
               olean = td_p / "ProofMod.olean"
