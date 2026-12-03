@@ -1,5 +1,7 @@
 # Exact Canonical Partition Function and Helmholtz vs. Casimir Forces in the $`d \ge 2`$ Spherical Model (`ORB-PHYS-56`)
 
+[![Verify Lean 4](https://github.com/sntntHb/spherical-helmholtz-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/spherical-helmholtz-lean4/actions/workflows/verify.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24726687.svg)](https://doi.org/10.5281/zenodo.24726687)
 [![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.24726686-blue)](https://doi.org/10.5281/zenodo.24726686)
 [![Unsolved Science PR](https://img.shields.io/badge/Unsolved%20Science-PR%20%233581%20(CI%203%2F3%20PASS)-brightgreen)](https://github.com/Okidoki9903/unsolved-science/pull/3581)
